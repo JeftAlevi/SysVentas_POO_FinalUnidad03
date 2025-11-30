@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="bp" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.sysventas.controller.MainGuiController">
+
+    <left>
+        <VBox prefWidth="260.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <children>
+                <VBox alignment="CENTER" spacing="10.0">
+                    <padding>
+                        <Insets bottom="30.0" top="40.0" />
+                    </padding>
+                    <children>
+                        <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../img/store.png" />
+                            </image>
+                        </ImageView>
+                        <Label styleClass="sidebar-title" text="Nutriales S.A.C." />
+                        <Label styleClass="sidebar-subtitle" text="Sistema de Ventas v1.0" />
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="5.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-text-fill: #64748b; -fx-font-weight: bold;" text="INFORMACIÓN DE TIENDA" />
+                        <Label text="___________________________" textFill="#475569" />
+                        <Label styleClass="shop-info-label" text="Dirección: Av. Las Nutriales 2226" />
+                        <Label styleClass="shop-info-label" text="Teléfono: (01) 555-0101" />
+                        <Label styleClass="shop-info-label" text="RUC: 20123456789" />
+                        <Label styleClass="shop-info-label" text="Email: nutriales@hotmail.com" />
+                    </children>
+                    <padding>
+                        <Insets bottom="50.0" />
+                    </padding>
+                </VBox>
+
+                <VBox fx:id="bottomBox" alignment="BOTTOM_CENTER" style="-fx-background-color: transparent;">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                    </padding>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox style="-fx-background-color: #F8FAFC;" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_RIGHT" prefHeight="60.0" style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);">
+                    <padding>
+                        <Insets right="30.0" />
+                    </padding>
+                    <children>
+                        <Label fx:id="lblUsuario" text="Administrador" textFill="#334155">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <TabPane fx:id="tabPaneFx" styleClass="custom-tab-pane" tabClosingPolicy="ALL_TABS" VBox.vgrow="ALWAYS">
+                    <tabs>
+                        <Tab closable="false" text="Inicio | Dashboard">
+                            <content>
+                                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                                    <content>
+                                        <VBox spacing="20.0">
+                                            <padding>
+                                                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                            </padding>
+                                            <children>
+                                                <Label text="Menú Principal | Gestión de Ventas" styleClass="page-main-title" textFill="#1e293b">
+                                                    <font>
+                                                        <Font name="System Bold" size="24.0" />
+                                                    </font>
+                                                </Label>
+
+                                                <FlowPane fx:id="panelInicio" hgap="20.0" vgap="20.0" />
+
+                                                <VBox spacing="15.0">
+                                                    <padding>
+                                                        <Insets top="30.0" />
+                                                    </padding>
+                                                    <children>
+                                                        <Label text="📊 Resumen del Negocio" textFill="#475569">
+                                                            <font>
+                                                                <Font name="System Bold" size="20.0" />
+                                                            </font>
+                                                        </Label>
+
+                                                        <HBox fx:id="panelDashboard" alignment="CENTER_LEFT" minHeight="350.0" spacing="20.0">
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                            </children>
+                                        </VBox>
+                                    </content>
+                                </ScrollPane>
+                            </content>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

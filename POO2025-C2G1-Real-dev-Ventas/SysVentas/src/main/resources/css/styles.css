@@ -1,0 +1,305 @@
+/* Paleta de Colores: Tech Blue & Clean White */
+.root {
+    /* Definimos variables con nombres unicos para evitar el StackOverflow */
+    -fx-color-primario: #2563EB;      /* Azul Moderno */
+    -fx-color-secundario: #1E293B;    /* Azul Oscuro */
+    -fx-color-acento: #3B82F6;
+    -fx-color-fondo: #F1F5F9;         /* Gris claro fondo */
+    -fx-color-texto: #334155;
+
+    /* Aplicamos el fondo aqui usando la variable */
+    -fx-background-color: -fx-color-fondo;
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* --- BOTONES MODERNOS --- */
+.button {
+    -fx-background-color: -fx-color-primario;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 8 20;
+    -fx-font-weight: bold;
+}
+
+.button:hover {
+    -fx-background-color: -fx-color-acento;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.4), 10, 0, 0, 4);
+}
+
+.button-danger {
+    -fx-background-color: #EF4444;
+}
+.button-danger:hover {
+    -fx-background-color: #F87171;
+}
+
+.button-success {
+    -fx-background-color: #10B981;
+}
+
+/* --- CAMPOS DE TEXTO (Inputs) --- */
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8;
+    -fx-text-fill: -fx-color-texto;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -fx-color-primario;
+    -fx-border-width: 2px;
+}
+
+/* --- TABLAS --- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -fx-color-secundario;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* --- PANELES Y TARJETAS --- */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 20, 0, 0, 5);
+    -fx-padding: 20;
+}
+
+.sidebar {
+    -fx-background-color: -fx-color-secundario;
+}
+
+.sidebar-label {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+/* Estilos para el Sidebar */
+.sidebar {
+    -fx-background-color: -fx-color-secundario; /* Usa tu variable azul oscuro */
+}
+
+.sidebar-label {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Títulos de categorías en el menú (ej: "Mantenimiento") */
+.menu-category-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 15 0 5 10;
+}
+
+/* Botones del menú lateral */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 12 15;
+    -fx-background-radius: 8;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: -fx-color-acento;
+}
+
+.menu-button:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+}
+/* Estilos Sidebar Dashboard */
+.sidebar {
+    -fx-background-color: #1E293B; /* Color oscuro profesional */
+}
+
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+/* Ocultar la barra de scroll fea pero mantener funcionalidad */
+.sidebar-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.sidebar-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.sidebar-scroll .scroll-bar:vertical,
+.sidebar-scroll .scroll-bar:horizontal {
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+}
+
+/* Botones del menú lateral normal */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 12 15;
+    -fx-background-radius: 8;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-color: transparent;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: white;
+}
+
+/* Botón activo o seleccionado (puedes implementarlo luego) */
+.menu-button-active {
+    -fx-background-color: rgba(37, 99, 235, 0.1); /* Azul suave */
+    -fx-text-fill: #60A5FA;
+    -fx-border-color: #60A5FA;
+}
+
+/* BOTON SALIR ROJO */
+.logout-button {
+    -fx-background-color: rgba(239, 68, 68, 0.15); /* Rojo transparente */
+    -fx-text-fill: #F87171; /* Texto rojo claro */
+    -fx-alignment: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 12 15;
+    -fx-background-radius: 8;
+    -fx-border-color: #EF4444;
+    -fx-border-radius: 8;
+}
+
+.logout-button:hover {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
+}
+
+/* Categorías */
+.menu-category-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 20 0 5 5;
+}
+/* --- ESTILOS PARA EL NUEVO DASHBOARD CENTRAL (TARJETAS) --- */
+
+/* Información estática en el sidebar */
+.shop-info-label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+    -fx-padding: 2;
+}
+
+/* Estilo base para las tarjetas (botones grandes) */
+.card-button {
+    -fx-background-color: white;
+    -fx-text-fill: #1e293b;
+    -fx-alignment: CENTER;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-pref-width: 220px;  /* Ancho fijo */
+    -fx-pref-height: 120px; /* Alto fijo */
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);
+    -fx-content-display: TOP; /* Icono arriba del texto */
+    -fx-padding: 15;
+}
+
+.card-button:hover {
+    -fx-background-color: #f8fafc;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 6);
+    -fx-translate-y: -3px; /* Pequeña animación al pasar el mouse */
+}
+
+/* Colores específicos para tarjetas (puedes añadir más) */
+
+/* Estilo para "Punto de Venta" (Verde grande como en tu imagen) */
+.card-pos {
+    -fx-background-color: #10B981; /* Verde */
+    -fx-text-fill: white;
+    -fx-pref-width: 460px; /* Doble ancho */
+    -fx-font-size: 20px;
+}
+.card-pos:hover { -fx-background-color: #059669; }
+
+/* Estilo para "Usuarios" o cosas de riesgo (Rojo) */
+.card-danger {
+    -fx-text-fill: #EF4444;
+}
+.card-danger:hover { -fx-background-color: #FEF2F2; }
+
+/* Estilo para "Reportes" (Gris oscuro) */
+.card-dark {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+.card-dark:hover { -fx-background-color: #1e293b; }
+/* --- CORRECCIÓN DE COLORES PARA GRÁFICOS --- */
+
+/* Título del gráfico */
+.chart-title {
+    -fx-text-fill: #1e293b; /* Gris oscuro */
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Leyenda (Los nombres de las marcas al costado) */
+.chart-legend-item {
+    -fx-text-fill: #334155;
+}
+
+/* Etiquetas de los ejes (Números y Categorías) */
+.axis {
+    -fx-tick-label-fill: #475569;
+}
+
+/* Nombre de los ejes X e Y */
+.axis-label {
+    -fx-text-fill: #334155;
+}
+/* Estilo para campos con error */
+.text-field-error {
+    -fx-border-color: #EF4444; /* Rojo */
+    -fx-border-width: 2px;
+    -fx-background-color: #FEF2F2; /* Fondo rojizo suave */
+}
+
+/* Animación suave para el borde */
+.text-field {
+    -fx-transition: -fx-border-color 0.3s;
+}
+/* Aseguramos que los títulos de la página sean siempre oscuros */
+.page-main-title {
+    -fx-text-fill: #1e293b;
+    /* Si el texto no cambia, puedes usar !important, aunque no es ideal: */
+    /* -fx-text-fill: #1e293b !important; */
+}

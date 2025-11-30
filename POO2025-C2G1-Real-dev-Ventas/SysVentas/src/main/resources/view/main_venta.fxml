@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="miContenedor" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.sysventas.controller.VentaController">
+    <children>
+        <HBox spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+
+            <children>
+                <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Punto de Venta (Ventas Rápidas)" textFill="#1e293b">
+                            <font>
+                                <Font name="System Bold" size="22.0" />
+                            </font>
+                        </Label>
+
+                        <VBox styleClass="card">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="1. Buscar y Agregar Producto" />
+                                <HBox alignment="BOTTOM_LEFT" spacing="10.0">
+                                    <children>
+                                        <VBox HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="Escribe el nombre o código:" textFill="#64748b" />
+                                                <TextField fx:id="autocompProducto" promptText="Buscar Laptop..." style="-fx-font-size: 14px;" />
+                                            </children>
+                                        </VBox>
+
+                                        <VBox prefWidth="80.0">
+                                            <children>
+                                                <Label text="Stock" textFill="#64748b" />
+                                                <TextField fx:id="stockPro" editable="false" style="-fx-background-color: #f1f5f9;" />
+                                            </children>
+                                        </VBox>
+
+                                        <VBox prefWidth="100.0">
+                                            <children>
+                                                <Label text="Precio" textFill="#64748b" />
+                                                <TextField fx:id="punitPro" editable="false" style="-fx-background-color: #f1f5f9;" />
+                                            </children>
+                                        </VBox>
+
+                                        <VBox prefWidth="80.0">
+                                            <children>
+                                                <Label text="Cant." textFill="#64748b" />
+                                                <TextField fx:id="cantidadPro" alignment="CENTER" onKeyTyped="#calcularPT" text="1" />
+                                            </children>
+                                        </VBox>
+
+                                        <Button fx:id="btnRegCarrito" mnemonicParsing="false" onAction="#registrarCarrito" prefHeight="35.0" prefWidth="100.0" styleClass="button-success" text="+ AGREGAR" />
+                                    </children>
+                                    <padding>
+                                        <Insets top="5.0" />
+                                    </padding>
+                                </HBox>
+
+                                <HBox visible="false" maxHeight="0" maxWidth="0">
+                                    <TextField fx:id="nombreProducto" />
+                                    <TextField fx:id="codigoPro" />
+                                    <TextField fx:id="preTPro" />
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                            </padding>
+                        </VBox>
+
+                        <TableView fx:id="tableView" style="-fx-font-size: 13px;" VBox.vgrow="ALWAYS" />
+                    </children>
+                </VBox>
+
+                <VBox minWidth="360.0" prefWidth="380.0" spacing="15.0" styleClass="card">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+
+                    <children>
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Resumen y Pago" textFill="#1e293b" />
+                        <Separator />
+
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #2563EB;" text="Datos del Cliente" />
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label text="Buscar Cliente (DNI/RUC):" textFill="#64748b" />
+                                <HBox spacing="5.0">
+                                    <TextField fx:id="autocompCliente" promptText="Ingrese DNI..." HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" onAction="#buscarClienteCdni" styleClass="button" text="RENIEC" />
+                                </HBox>
+
+                                <Label text="Nombre / Razón Social:" textFill="#64748b" />
+                                <TextField fx:id="razonSocial" promptText="Nombre del cliente" />
+
+                                <Label text="Dirección:" textFill="#64748b" />
+                                <TextField fx:id="txtDireccion" promptText="Dirección fiscal" />
+
+                                <TextField fx:id="dniRuc" visible="false" managed="false"/>
+
+                                <Button fx:id="btnRegCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardarCliente" style="-fx-background-color: #cbd5e1; -fx-text-fill: #334155;" text="Guardar Nuevo Cliente" />
+                            </children>
+                        </VBox>
+
+                        <Separator />
+
+                        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                            <Label maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
+
+                            <GridPane hgap="10.0" vgap="5.0">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                <children>
+                                    <Label text="SUBTOTAL:" textFill="#64748b" />
+                                    <TextField fx:id="txtBaseImp" alignment="CENTER_RIGHT" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;" text="S/ 0.00" GridPane.columnIndex="1" />
+
+                                    <Label text="IGV (18%):" textFill="#64748b" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtIgv" alignment="CENTER_RIGHT" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;" text="S/ 0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="TOTAL:" textFill="#1e293b" GridPane.rowIndex="2" />
+                                    <TextField fx:id="txtImporteT" alignment="CENTER_RIGHT" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2563EB;" text="S/ 0.00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                </children>
+                            </GridPane>
+
+                            <TextField fx:id="txtDescuento" text="0" visible="false" managed="false"/>
+
+                            <Button fx:id="btnRegVenta" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#registrarVenta" prefHeight="50.0" style="-fx-font-size: 16px;" styleClass="button-success" text="✓ REALIZAR VENTA" />
+                            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="button-danger" text="Cancelar Venta" />
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

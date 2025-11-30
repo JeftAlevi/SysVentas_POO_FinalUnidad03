@@ -1,0 +1,25 @@
+      Nutriales S.A.C.
+      RUC: 20123456789
+  Av. Las Nutrias 123 - Juliaca
+--------------------------------
+   TICKET DE SOPORTE TECNICO
+--------------------------------
+ID: 13
+Fecha: 2025-11-29 14:22:59
+Cliente: cristian
+DNI/RUC: 72213055
+--------------------------------
+EQUIPO: laptop
+Modelo: LENOVO
+Serie:  2025
+
+FALLA REPORTADA:
+se pone lento
+
+--------------------------------
+COSTO ESTIMADO: S/ 50.0
+ADELANTO:       S/ 10.0
+--------------------------------
+  No se entrega equipo sin
+        este ticket.
+--------------------------------

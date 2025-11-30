@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="miContenedor" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.sysventas.controller.SoporteController">
+    <children>
+        <HBox spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <VBox spacing="10.0" styleClass="card" HBox.hgrow="NEVER" prefWidth="350.0">
+                    <children>
+                        <Label text="Recepción de Equipos" textFill="#1e293b">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Separator prefWidth="200.0" />
+
+                        <Label text="Datos del Cliente" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="5.0">
+                            <TextField fx:id="txtBuscar" promptText="Buscar por Cliente o DNI..." />
+                            <TextField fx:id="txtDni" promptText="DNI / RUC" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="txtCelular" promptText="Celular" prefWidth="100.0"/>
+                        </HBox>
+                        <TextField fx:id="txtNombre" promptText="Nombre del Cliente" />
+
+                        <Label text="Datos del Equipo" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtEquipo" promptText="Tipo (Laptop, PC, Impresora)" />
+                        <TextField fx:id="txtMarca" promptText="Marca y Modelo (Ej: Lenovo Legion)" />
+                        <TextField fx:id="txtSerie" promptText="Número de Serie (S/N)" />
+
+                        <Label text="Diagnóstico" style="-fx-font-weight: bold;"/>
+                        <TextArea fx:id="txtProblema" prefHeight="60.0" promptText="Falla reportada por el cliente" wrapText="true" />
+                        <TextArea fx:id="txtDiagnostico" prefHeight="60.0" promptText="Diagnóstico Técnico / Notas" wrapText="true" />
+
+                        <HBox spacing="10.0">
+                            <VBox>
+                                <Label text="Costo S/."/>
+                                <TextField fx:id="txtCosto" promptText="0.00" />
+                            </VBox>
+                            <VBox>
+                                <Label text="Adelanto S/."/>
+                                <TextField fx:id="txtAdelanto" promptText="0.00" />
+                            </VBox>
+                        </HBox>
+
+                        <Label text="Estado Actual" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cbxEstado" maxWidth="1.7976931348623157E308" />
+
+                        <HBox spacing="10.0" alignment="CENTER">
+                            <Button text="Nuevo" onAction="#nuevo" styleClass="button-danger"/>
+                            <Button text="GUARDAR FICHA" onAction="#registrarSoporte" styleClass="button-success" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                </VBox>
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Historial de Soporte Técnico" textFill="#1e293b">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <TableView fx:id="tablaSoporte" VBox.vgrow="ALWAYS" style="-fx-font-size: 13px;">
+                            <columns>
+                                <TableColumn fx:id="colFecha" prefWidth="120.0" text="Fecha" />
+                                <TableColumn fx:id="colCliente" prefWidth="150.0" text="Cliente" />
+                                <TableColumn fx:id="colEquipo" prefWidth="200.0" text="Equipo / Modelo" />
+                                <TableColumn fx:id="colFalla" prefWidth="200.0" text="Falla Reportada" />
+                                <TableColumn fx:id="colEstado" prefWidth="100.0" text="ESTADO" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>
